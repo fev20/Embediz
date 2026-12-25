@@ -36,3 +36,19 @@ assert(!fs.readFileSync(path.join(root,'404.html'),'utf8').includes('<link rel="
 assert(fs.readFileSync(path.join(root,'404.html'),'utf8').includes('noindex,follow'));
 assert.equal((sitemap.match(/<loc>/g)||[]).length,pages.length);
 console.log(`Verified ${pages.length} complete HTML pages, local links, metadata and sitemap.`);
+
+const study=context.window.EMBEDIZ.projects.find(p=>p.id==='secure-boot');
+const [firmware,hardware]=study.topics;
+assert.equal(firmware.id,'firmware');
+assert.equal(hardware.id,'hardware');
+for (const route of ['','projects/','projects/secure-boot/','notes/beyond-doom/','members/','resources/']){
+  const html=fs.readFileSync(path.join(root,route,'index.html'),'utf8');
+  for(const topic of study.topics){
+    assert(html.includes(topic.title)&&html.includes(topic.period),`Missing ${topic.id} schedule on /${route}`);
+  }
+}
+const studyPage=fs.readFileSync(path.join(root,'projects/secure-boot/index.html'),'utf8');
+for(const topic of study.topics){
+  const section=studyPage.split('id="'+topic.id+'"')[1]?.split('</section>')[0];
+  assert(section?.includes(topic.summary)&&section.includes(topic.period),`Mismatched ${topic.id} details`);
+}

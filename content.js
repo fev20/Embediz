@@ -12,7 +12,8 @@ window.EMBEDIZ = {
         {
           "name": "유수민",
           "role": "Project Manager",
-          "initials": "SM"
+          "initials": "SM",
+          "site": "https://miel02.site"
         },
         {
           "name": "김가온",
@@ -63,9 +64,9 @@ window.EMBEDIZ = {
     },
     {
       "id": "secure-boot",
-      "title": "Secure Boot 기술이 적용된 홈캠 분석 프로젝트 구성원",
+      "title": "Embediz 2차 · 홈캠 보안 연구",
       "year": "2027",
-      "context": "2027년 1~2월 · 홈캠 분석 프로젝트 · Embediz2",
+      "context": "펌웨어 연구와 하드웨어 연구",
       "members": [],
       "credits": []
     },
@@ -103,57 +104,29 @@ window.EMBEDIZ = {
       "status": "planned",
       "statusLabel": "준비 중",
       "year": "2027",
-      "period": "2027.01 — 02 예정",
-      "title": "Secure Boot 적용 홈캠 분석",
-      "subtitle": "Secure Boot 기술이 적용된 홈캠 분석",
-      "description": "2027년 1~2월에는 Secure Boot 기술이 적용된 홈캠을 분석합니다. 기기의 구조를 이해하고 분석 결과를 정리하는 프로젝트입니다.",
+      "title": "홈캠 보안 연구",
+      "subtitle": "Secure Boot가 적용된 홈캠의 펌웨어와 하드웨어를 각각 연구합니다.",
+      "description": "Secure Boot 적용 홈캠의 펌웨어 분석에서 인간 주도 연구와 AI 주도 연구를 비교합니다. 하드웨어 연구에서는 홈캠의 구조와 보안 특성을 살펴봅니다.",
       "tags": [
         "Secure Boot",
-        "펌웨어 분석",
-        "Embediz2"
+        "Firmware",
+        "Hardware"
       ],
       "image": "secure",
-      "details": {
-        "heroTitle": "먼저, 기기를 이해합니다.",
-        "heroDescription": "Secure Boot 적용 홈캠을 분석하는 겨울 프로젝트입니다.",
-        "context": "수료 후 자율 후속 프로젝트",
-        "focus": "홈캠 분석",
-        "sections": [
-          {
-            "id": "overview",
-            "title": "기존 경험에서 이어지는 분석",
-            "paragraphs": [
-              "기존 Embediz 프로젝트에서는 JOOAN 홈캠의 펌웨어를 분석하고 실제 기기에서 DOOM을 실행했습니다. 이번에는 Secure Boot 기술이 적용된 홈캠의 구조를 이해하는 분석 프로젝트를 진행할 예정입니다."
-            ]
-          },
-          {
-            "id": "scope",
-            "title": "1~2월 프로젝트의 범위",
-            "paragraphs": [
-              "2027년 1~2월 프로젝트는 홈캠 분석을 다룹니다. Secure Boot 적용 기기를 분석하고 그 과정에서 확인한 내용을 정리합니다.",
-              "글리칭 적용과 DOOM 포팅은 여름방학에 검토하는 별도 프로젝트입니다. 겨울 프로젝트에서 얻은 분석 결과가 이후 연구의 바탕이 됩니다."
-            ]
-          },
-          {
-            "id": "decisions",
-            "title": "세부 내용은 팀 논의 후 결정",
-            "paragraphs": [
-              "구체적인 대상 기기, 분석 범위와 방법, 결과물 및 세부 일정은 팀원들과 토의 후 결정합니다."
-            ]
-          },
-          {
-            "id": "next",
-            "title": "분석 결과를 다음 연구로",
-            "paragraphs": [
-              "여름방학에는 분석한 내용을 바탕으로 글리칭을 적용하고 DOOM을 포팅하는 별도 프로젝트를 잠정적으로 계획하고 있습니다. 여름 프로젝트의 정확한 일정과 세부 방법은 아직 정해지지 않았습니다."
-            ]
-          }
-        ],
-        "related": {
-          "project": "glitch-doom",
-          "label": "여름방학 후속 프로젝트 살펴보기"
+      "topics": [
+        {
+          "id": "firmware",
+          "title": "펌웨어 연구",
+          "period": "2027년 1월 1일~31일",
+          "summary": "홈캠 펌웨어 분석에서 인간 주도 연구와 AI 주도 연구의 과정과 결과를 비교합니다."
+        },
+        {
+          "id": "hardware",
+          "title": "하드웨어 연구",
+          "period": "일정 미정",
+          "summary": "홈캠의 하드웨어 구조와 보안 특성을 분석합니다."
         }
-      }
+      ]
     },
     {
       "id": "glitch-doom",
@@ -164,7 +137,7 @@ window.EMBEDIZ = {
       "period": "2027 여름방학 · 잠정",
       "title": "글리칭을 활용한 DOOM 포팅",
       "subtitle": "홈캠 분석 결과를 바탕으로 한 글리칭 적용 및 DOOM 포팅",
-      "description": "1~2월에 분석한 내용을 바탕으로 글리칭을 적용하고 DOOM을 포팅하는 별도 프로젝트입니다. 여름방학 진행을 잠정적으로 계획하고 있습니다.",
+      "description": "홈캠 분석을 바탕으로 한 별도 후속 프로젝트입니다. 2027년 여름방학에 진행하는 방안을 검토하고 있습니다.",
       "tags": [
         "글리칭",
         "DOOM",
@@ -173,7 +146,7 @@ window.EMBEDIZ = {
       "image": "glitch",
       "details": {
         "heroTitle": "분석에서, 다음 실험으로.",
-        "heroDescription": "겨울의 분석 결과를 바탕으로 준비할 별도 후속 프로젝트입니다.",
+        "heroDescription": "홈캠 보안 연구와 별도로 검토 중인 여름방학 프로젝트입니다.",
         "context": "여름방학 후속 연구 · 잠정 계획",
         "focus": "글리칭 적용 및 DOOM 포팅",
         "sections": [
@@ -181,7 +154,7 @@ window.EMBEDIZ = {
             "id": "overview",
             "title": "분석 결과를 바탕으로",
             "paragraphs": [
-              "2027년 1~2월의 Secure Boot 적용 홈캠 분석 프로젝트에서 확인한 내용을 바탕으로, 글리칭을 적용하고 DOOM을 포팅하는 후속 프로젝트를 검토합니다."
+              "홈캠 분석 결과를 바탕으로 글리칭과 DOOM 포팅을 다루는 후속 프로젝트를 검토합니다."
             ]
           },
           {
@@ -208,7 +181,7 @@ window.EMBEDIZ = {
         ],
         "related": {
           "project": "secure-boot",
-          "label": "1~2월 홈캠 분석 프로젝트 살펴보기"
+          "label": "Embediz 2차 연구 주제와 일정"
         }
       }
     }
@@ -218,29 +191,13 @@ window.EMBEDIZ = {
       "id": "beyond-doom",
       "category": "연구 방향",
       "date": "2026.11.13",
-      "title": "홈캠 분석과 글리칭·DOOM 포팅, 두 프로젝트로",
-      "summary": "1~2월에는 홈캠 분석을 진행하고, 여름방학에는 그 결과를 바탕으로 별도의 글리칭·DOOM 포팅 프로젝트를 잠정적으로 계획합니다.",
-      "readTime": "2분",
-      "sections": [
-        {
-          "title": "후속 연구를 두 프로젝트로 구분합니다.",
-          "text": "2027년 1~2월의 Secure Boot 적용 홈캠 분석과 여름방학의 글리칭·DOOM 포팅은 서로 다른 프로젝트입니다. 먼저 기기를 분석하고, 그 결과를 이후 실험의 바탕으로 활용하려는 계획입니다."
-        },
-        {
-          "title": "겨울: Secure Boot 적용 홈캠 분석",
-          "text": "1~2월 프로젝트의 범위는 홈캠 분석입니다. 구체적인 분석 범위와 방법, 결과물은 팀원들과 토의 후 결정합니다."
-        },
-        {
-          "title": "여름: 글리칭 적용과 DOOM 포팅",
-          "text": "여름방학에는 겨울에 분석한 내용을 바탕으로 글리칭을 적용하고 DOOM을 포팅하는 별도 프로젝트를 잠정적으로 계획합니다. 정확한 일정과 구체적인 방법은 아직 정하지 않았습니다."
-        },
-        {
-          "title": "프로젝트별 계획과 구성원",
-          "text": "각 프로젝트의 범위, 일정, 참여 구성원은 별도로 관리합니다. 세부 연구 계획은 팀원들과 토의 후 결정합니다."
-        }
-      ],
-      "source": "후속 연구 계획 · 2026.11.13",
-      "project": "secure-boot"
+      "title": "Embediz 2차 · 펌웨어와 하드웨어 연구",
+      "summary": "Secure Boot 적용 홈캠을 대상으로 한 두 연구의 주제와 일정을 소개합니다.",
+      "readTime": "1분",
+      "sections": [],
+      "source": "Embediz 2차 연구 계획 · 2026.12.26 갱신",
+      "project": "secure-boot",
+      "updated": "2026.12.26"
     },
     {
       "id": "camera-to-browser",

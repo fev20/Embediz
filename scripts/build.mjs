@@ -26,7 +26,7 @@ function structuredData(page){
   }
   if(page.note){
     const note=data.notes.find(n=>n.id===page.note);
-    graph.push({'@type':'Article',headline:note.title,description:note.summary,datePublished:note.date.replaceAll('.','-'),inLanguage:'ko',mainEntityOfPage:{'@id':url+'#webpage'},author:{'@id':organization['@id']},publisher:{'@id':organization['@id']}});
+    graph.push({'@type':'Article',headline:note.title,description:note.summary,datePublished:note.date.replaceAll('.','-'),dateModified:note.updated?.replaceAll('.','-'),inLanguage:'ko',mainEntityOfPage:{'@id':url+'#webpage'},author:{'@id':organization['@id']},publisher:{'@id':organization['@id']}});
   }
   return JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');
 }
