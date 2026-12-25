@@ -84,6 +84,22 @@ const listing=fs.readFileSync(path.join(projectsDir,'index.html'),'utf8');
 assert.deepEqual([...listing.matchAll(/data-project-filter="([^"]+)"/g)].map(m=>m[1]),['all',...orderedProjects]);
 assert.match(listing,/id="project-count"[^>]*>프로젝트 2개</);
 console.log('Verified project order, filter options, project count and published directories.');
+const members=fs.readFileSync(path.join(root,'members','index.html'),'utf8');
+const rosters=[...members.matchAll(/<section class="team-project"[^>]*>([\s\S]*?)<\/section>/g)].map(m=>m[1]);
+assert.equal(rosters.length,orderedProjects.length);
+for(const [index,id] of orderedProjects.entries()){
+  const roster=rosters[index];
+  const group=context.window.EMBEDIZ.teams.find(team=>team.id===id);
+  assert.equal((roster.match(/class="member-grid"/g)||[]).length,1);
+  assert.equal((roster.match(/프로젝트 자세히 보기/g)||[]).length,1);
+  assert(roster.includes(`href="../projects/${id}/">프로젝트 자세히 보기`));
+  const people=[...roster.matchAll(/<h3>([^<]+)<\/h3><p class="role">([^<]+)<\/p>/g)].map(m=>[m[1],m[2]]);
+  assert.deepEqual(people,Array.from(group.members,m=>[m.name,m.role]));
+  assert.equal(new Set(people.map(([name])=>name)).size,people.length);
+  assert.equal(people.filter(([,role])=>role==='Project Manager').length,1);
+}
+assert(!members.includes('펌웨어 연구팀')&&!members.includes('하드웨어 연구팀'));
+console.log('Verified one roster per project, member names, roles and matching detail links.');
 const notes=fs.readFileSync(path.join(root,'notes','index.html'),'utf8');
 const filters=[...notes.matchAll(/data-note-filter="([^"]+)"/g)].map(m=>m[1]);
 assert.deepEqual(filters.slice(0,3),['전체','1차','2차']);

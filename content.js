@@ -64,10 +64,37 @@ window.EMBEDIZ = {
     },
     {
       "id": "secure-boot",
-      "title": "Embediz 2차 · 홈캠 보안 연구",
+      "title": "홈캠 보안 연구 구성원",
       "year": "2027",
-      "context": "펌웨어 연구와 하드웨어 연구",
-      "members": [],
+      "context": "팀원 전원이 펌웨어와 하드웨어 연구에 함께 참여합니다.",
+      "members": [
+        {
+          "name": "유수민",
+          "role": "Project Manager",
+          "initials": "SM",
+          "site": "https://miel02.site"
+        },
+        {
+          "name": "구주원",
+          "role": "Researcher",
+          "initials": "JW"
+        },
+        {
+          "name": "김규석",
+          "role": "Researcher",
+          "initials": "GS"
+        },
+        {
+          "name": "손민우",
+          "role": "Researcher",
+          "initials": "MW"
+        },
+        {
+          "name": "황원민",
+          "role": "Researcher",
+          "initials": "WM"
+        }
+      ],
       "credits": []
     }
   ],

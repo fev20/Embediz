@@ -198,7 +198,18 @@ function notes(){
   </div>`;
 }
 function noteDetail(id){const n=data.notes.find(x=>x.id===id);if(!n)return notFound();const p=data.projects.find(x=>x.id===n.project);return `<div class="container"><article class="note-article"><header>${breadcrumb(n.category,'연구 기록')}<div class="eyebrow" style="margin-top:35px">${esc(n.category)} / RESEARCH NOTE</div><h1>${esc(n.title)}</h1><p class="lead">${esc(n.summary)}</p><div class="article-meta"><span>${n.date}</span>${n.updated?`<span>${n.updated} 수정</span>`:''}<span>Embediz</span></div></header>${n.sections.map((s,i)=>section(`note-${i}`,String(i+1).padStart(2,'0'),esc(s.title),`<p>${esc(s.text)}</p>`)).join('')}<p class="source-note">기록 기준: ${esc(n.source)}<br>프로젝트 기록과 연구 계획을 바탕으로 정리한 공개 요약입니다.</p><a class="note-related" href="#/project/${p.id}"><div><small>관련 프로젝트</small><h3>${esc(p.title)}</h3></div>${arrow}</a><div style="margin-top:30px"><a class="text-link" href="#/notes">← 모든 연구 기록</a></div></article></div>`;}
-function roster(group){
+function teamTopics(project){
+  if(!project.topics?.length)return '';
+  const links=project.topics.map(t=>`<a class="team-field" href="${topicLink(t)}">
+    <span class="field-code" aria-hidden="true">${t.id==='firmware'?'FW':'HW'}</span>
+    <div><h3>${esc(t.title)} ${arrow}</h3><p>${esc(t.summary)}</p>
+      <span class="field-date">${esc(t.period)}</span></div>
+  </a>`).join('');
+  return `<nav class="field-grid" aria-label="${phaseLabel(project)} 연구 분야">${links}</nav>`;
+}
+function roster(project){
+  const group=data.teams.find(team=>team.id===project.id);
+  if(!group?.members.length)return '';
   const members=group.members.map((m,i)=>`<article class="member reveal">
     <span class="member-index">${String(i+1).padStart(2,'0')}</span>
     <div class="member-pattern" aria-hidden="true">${esc(m.initials)}</div>
@@ -207,26 +218,18 @@ function roster(group){
   </article>`).join('');
   return `<section class="team-project" aria-labelledby="team-${esc(group.id)}">
     <header class="team-project-header">
-      <div>${eyebrow('01','PROJECT / '+esc(group.year))}<h2 id="team-${esc(group.id)}">Embediz 1차 · ${esc(group.title)}</h2><p>${esc(group.context)}</p></div>
-      <a class="text-link" href="#/project/${group.id}">프로젝트 소개 ${arrow}</a>
+      <div>${eyebrow(esc(project.number),'PROJECT / '+esc(group.year))}<h2 id="team-${esc(group.id)}">Embediz ${phaseLabel(project)} · ${esc(group.title)}</h2><p>${esc(group.context)}</p></div>
+      <a class="text-link" href="#/project/${group.id}">프로젝트 자세히 보기 ${arrow}</a>
     </header>
-    <div class="member-grid" aria-label="${esc(group.title)} 명단">${members}</div>
+    <div class="member-grid" data-count="${group.members.length}" role="group" aria-label="${esc(group.title)} 명단">${members}</div>
     ${group.credits.length?`<div class="team-credit">${group.credits.map(c=>`<div><span>${esc(c.role)}</span><strong>${esc(c.name)}</strong></div>`).join('')}</div>`:''}
+    ${teamTopics(project)}
   </section>`;
 }
 function team(){
-  const groups=study.topics.map(t=>`<a class="team-field" href="${topicLink(t)}">
-    <span class="field-code" aria-hidden="true">${t.id==='firmware'?'FW':'HW'}</span>
-    <div><h3>${esc(t.title)}팀 ${arrow}</h3><p>${esc(t.summary)}</p>
-      <span class="field-date">${esc(t.period)}</span></div>
-  </a>`).join('');
   return `<div class="container directory">
-    ${directoryIntro('04','PEOPLE OF EMBEDIZ','구성원','1차 프로젝트에 참여한 구성원과 2차 연구팀의 연구 주제와 일정을 소개합니다.')}
-    ${data.teams.filter(group=>group.members.length).map(roster).join('')}
-    <section class="team-fields" aria-labelledby="team-secure-boot">
-      ${directoryTitle('team-secure-boot',projectHeading(study),'project/'+study.id,'프로젝트 자세히 보기')}
-      <div class="field-grid">${groups}</div>
-    </section>
+    ${directoryIntro('04','PEOPLE OF EMBEDIZ','구성원','1차 DOOM 포팅과 2차 홈캠 보안 연구에 참여하는 구성원을 소개합니다.')}
+    ${data.projects.map(roster).join('')}
   </div>`;
 }
 function resources(){
@@ -275,7 +278,7 @@ const pageDefinitions = [
     'camera-to-browser':'MIPS DOOM 포팅: WebSocket 화면·입력 연결 | Embediz',
     'beyond-doom':'Embediz 2차 연구 주제와 일정 | 연구 기록'
   })[n.id]||n.title+' | Embediz',description:n.summary,note:n.id})),
-  {key:'team',path:'members/',nav:'team',title:'구성원 · 프로젝트별 연구팀 | Embediz',description:'Embediz의 1차 DOOM 포팅 프로젝트 참여자와 2차 펌웨어·하드웨어 연구팀을 소개합니다.'},
+  {key:'team',path:'members/',nav:'team',title:'구성원 · 프로젝트별 연구팀 | Embediz',description:'Embediz 1차 DOOM 포팅과 2차 홈캠 보안 연구의 구성원을 소개합니다. 2차 팀원 전원이 펌웨어와 하드웨어 연구에 함께 참여합니다.'},
   {key:'resources',path:'resources/',nav:'resources',title:'자료실 · DOOM 시연과 홈캠 보안 연구 계획 | Embediz',description:'1차 DOOM 시연 영상과 기술 기록, 2차 펌웨어와 하드웨어 연구 계획을 한곳에서 확인하세요.'}
 ];
 function rewriteLinks(markup,base='./'){

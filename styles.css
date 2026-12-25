@@ -13,8 +13,17 @@
 .team-project-header{display:flex;justify-content:space-between;align-items:center;gap:32px;margin-bottom:28px}
 .team-project-header h2{font-size:28px;max-width:890px;line-height:1.55;margin:16px 0 12px}
 .team-project-header p{font-size:12px;color:var(--muted)}
-.team-project-header>.text-link{flex-shrink:0}
+.team-project-header>.text-link{flex-shrink:0;color:var(--accent-dark);gap:8px;white-space:nowrap}
+.team-project-header>.text-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.25em}
 .team-project .team-credit{margin-bottom:0;padding-bottom:0}
+.member-grid[data-count="5"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:920px){
+  .member-grid[data-count="5"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .member-grid[data-count="5"] .member:first-child{grid-column:1/-1;display:grid;grid-template-columns:40% 1fr;column-gap:20px;align-content:center}
+  .member-grid[data-count="5"] .member:first-child .member-pattern{grid-area:1/1/4/2;align-self:center;margin-bottom:0}
+  .member-grid[data-count="5"] .member:first-child h3{align-self:end}
+  .member-grid[data-count="5"] .member:first-child .member-site{justify-self:start}
+}
 .team-pending{border:1px solid var(--line);background:#eceee7;padding:34px}
 .team-pending h3{font-size:20px;margin:14px 0 10px}
 .team-pending p{font-size:13px;color:var(--muted);line-height:1.9}
@@ -115,7 +124,7 @@
 .note-period, .field-date { display: inline-block; color: var(--green); font-size: 13px; font-weight: 600; margin-top: 12px; font-variant-numeric: tabular-nums; }
 [data-topic="hardware"] .note-period, .team-field:nth-child(2) .field-date, .study-resource:nth-of-type(2) .field-date { color: #76512d; }
 .topic-note p, .team-field p, .study-resource p { font-size: 14px; line-height: 1.8; color: #525b51; text-wrap: pretty; }
-.team-fields, .resource-plan { border-top: 1px solid var(--line); padding-top: 30px; margin-bottom: 52px; }
+.resource-plan { border-top: 1px solid var(--line); padding-top: 30px; margin-bottom: 52px; }
 .field-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; margin-top: 22px; }
 .team-field { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: clamp(14px,1.75vw,26px); padding: clamp(18px,2.4vw,32px); background: #fbfbf8; border: 1px solid var(--line); }
 .field-code { display: grid; place-items: center; width: 56px; aspect-ratio: 1; background: #e4ebe1; color: var(--green); font: 500 20px var(--mono); }
@@ -146,7 +155,7 @@
   .directory .filters { gap: 6px; }
   .directory .filter { padding: 9px 12px; }
   .directory-title { gap: 8px; }
-  .team-fields, .resource-plan { padding-top: 24px; margin-bottom: 34px; }
+  .resource-plan { padding-top: 24px; margin-bottom: 34px; }
   .field-code { width: 42px; font-size: 16px; }
   .team-field p, .study-resource p, .topic-note p { font-size: 13px; }
   .team-field .field-date { font-size: 12px; }
