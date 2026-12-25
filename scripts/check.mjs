@@ -30,6 +30,10 @@ for(const page of pages){
     assert(url.pathname.startsWith('/Embediz/'),`Outside project root: ${raw}`);
     const file=path.join(root,relative.endsWith('/')||!relative?relative+'index.html':relative);
     assert(fs.existsSync(file),`Broken ${attr} on ${page.path}: ${raw}`);
+    if(url.hash && file.endsWith('.html')){
+      const target=decodeURIComponent(url.hash.slice(1));
+      assert(fs.readFileSync(file,'utf8').includes(`id="${target}"`),`Broken section on ${page.path}: ${raw}`);
+    }
   }
 }
 assert(!fs.readFileSync(path.join(root,'404.html'),'utf8').includes('<link rel="canonical"'));
@@ -41,7 +45,7 @@ const study=context.window.EMBEDIZ.projects.find(p=>p.id==='secure-boot');
 const [firmware,hardware]=study.topics;
 assert.equal(firmware.id,'firmware');
 assert.equal(hardware.id,'hardware');
-for (const route of ['','projects/','projects/secure-boot/','notes/beyond-doom/','members/','resources/']){
+for (const route of ['','projects/','projects/secure-boot/','notes/','notes/beyond-doom/','members/','resources/']){
   const html=fs.readFileSync(path.join(root,route,'index.html'),'utf8');
   for(const topic of study.topics){
     assert(html.includes(topic.title)&&html.includes(topic.period),`Missing ${topic.id} schedule on /${route}`);
@@ -52,3 +56,14 @@ for(const topic of study.topics){
   const section=studyPage.split('id="'+topic.id+'"')[1]?.split('</section>')[0];
   assert(section?.includes(topic.summary)&&section.includes(topic.period),`Mismatched ${topic.id} details`);
 }
+
+for (const route of ['projects/','notes/','members/','resources/']){
+  const html=fs.readFileSync(path.join(root,route,'index.html'),'utf8');
+  for(const [index,topic] of study.topics.entries()){
+    assert(html.includes(topic.summary),`Missing ${topic.id} topic on /${route}`);
+    if(route!=='notes/') assert(html.includes('projects/secure-boot/#'+topic.id));
+    if(route==='notes/'||route==='resources/') assert(html.includes('notes/beyond-doom/#note-'+index));
+  }
+  assert(!html.includes('명단 업데이트 예정'));
+}
+console.log('Verified both fields, dates and deep links across the four directories.');

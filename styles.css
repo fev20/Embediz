@@ -88,3 +88,71 @@
   .study-topic dl { padding-top: 13px; }
   .study-topic dd { font-size: 14px; }
 }
+
+/* Projects, notes, people and resources */
+.directory-heading.page-heading { padding-block: clamp(34px,4.25vw,58px) clamp(26px,3.2vw,42px); }
+.directory-heading.page-heading h1 { margin: 17px 0 12px; }
+.directory-heading.page-heading > p { max-width: 48em; text-wrap: pretty; }
+.directory .filter-bar { align-items: center; flex-wrap: wrap; }
+.directory-title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+.directory-title h2 { font-size: clamp(22px,2.3vw,29px); line-height: 1.5; text-wrap: balance; }
+.directory-title .text-link, .resource-links .text-link { color: var(--accent-dark); gap: 8px; white-space: nowrap; }
+.directory-title .text-link:hover, .resource-links .text-link:hover { text-decoration: underline; text-underline-offset: .25em; }
+.directory-subtitle { margin: 8px 0 0; font-size: 14px; color: #535c52; }
+.directory-study { padding: 12px 0 0; }
+.directory-study .study-topics { margin: 23px 0 0; }
+.study-link, .team-field { transition: background-color .18s; }
+.study-link h3 { display: flex; gap: 12px; justify-content: space-between; align-items: center; font-size: clamp(22px,2vw,28px); margin: 18px 0 12px; }
+.study-link h3 span, .team-field h3 span { color: var(--accent); font-weight: 400; }
+.study-link:hover, .study-link:focus-visible, .team-field:hover, .team-field:focus-visible { background-color: #eef1e9; color: var(--ink); }
+.study-link:focus-visible, .team-field:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.study-topic:target, .note-article .article-section:target { outline: 2px solid var(--green); outline-offset: 6px; }
+.study-topic:nth-child(2):target { outline-color: var(--accent); }
+.study-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }
+.directory-study + .other-projects { margin-top: 46px; padding-top: 40px; border-top: 1px solid var(--line); }
+.listing .other-projects { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+.other-projects .project-visual { height: clamp(185px,18vw,242px); }
+#note-count { margin-bottom: 18px; }
+.topic-note .note-category { font-weight: 600; }
+.note-period, .field-date { display: inline-block; color: var(--green); font-size: 13px; font-weight: 600; margin-top: 12px; font-variant-numeric: tabular-nums; }
+[data-topic="hardware"] .note-period, .team-field:nth-child(2) .field-date, .study-resource:nth-of-type(2) .field-date { color: #76512d; }
+.topic-note p, .team-field p, .study-resource p { font-size: 14px; line-height: 1.8; color: #525b51; text-wrap: pretty; }
+.team-fields, .resource-plan { border-top: 1px solid var(--line); padding-top: 30px; margin-bottom: 52px; }
+.field-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; margin-top: 22px; }
+.team-field { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: clamp(14px,1.75vw,26px); padding: clamp(18px,2.4vw,32px); background: #fbfbf8; border: 1px solid var(--line); }
+.field-code { display: grid; place-items: center; width: 56px; aspect-ratio: 1; background: #e4ebe1; color: var(--green); font: 500 20px var(--mono); }
+.team-field:nth-child(2) .field-code { background: #f1e5d8; color: #904e32; }
+.team-field h3, .study-resource h3 { font-size: clamp(19px,1.8vw,22px); margin-bottom: 8px; }
+.team-field h3 { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+.team-field > div { display: flex; flex-direction: column; align-self: stretch; }
+.team-field p { margin-bottom: 16px; }
+.team-field .field-date { margin-top: auto; }
+.resource-plan .directory-title { margin-bottom: 20px; }
+.study-resource { display: flex; align-items: center; gap: 18px 32px; justify-content: space-between; padding: 24px 0; border-block-start: 1px solid var(--line); }
+.study-resource:last-child { border-block-end: 1px solid var(--line); }
+.resource-links { display: flex; flex-wrap: wrap; flex-shrink: 0; gap: 14px 30px; }
+.directory .resource-grid { margin: 20px 0 24px; }
+.other-plan.text-link { color: #5f655e; text-decoration: underline; text-underline-offset: .35em; }
+.directory .faq .research-dates { max-width: 450px; margin-top: 15px; }
+.directory .faq .research-dates > div { font-size: 13px; }
+@media(max-width: 830px) {
+  .study-resource { flex-direction: column; align-items: stretch; }
+  .directory .search { width: 100%; max-width: none; }
+  .directory .filter-bar { align-items: flex-start; }
+  .directory .result-count { align-self: center; }
+}
+@media(max-width: 720px) {
+  .listing .other-projects, .field-grid { grid-template-columns: 1fr; gap: 16px; }
+  .directory-study + .other-projects { margin-top: 30px; padding-top: 28px; }
+  .directory .filters { gap: 6px; }
+  .directory .filter { padding: 9px 12px; }
+  .directory-title { gap: 8px; }
+  .team-fields, .resource-plan { padding-top: 24px; margin-bottom: 34px; }
+  .field-code { width: 42px; font-size: 16px; }
+  .team-field p, .study-resource p, .topic-note p { font-size: 13px; }
+  .team-field .field-date { font-size: 12px; }
+  .directory .page-heading > p { line-height: 1.8; }
+  .resource-links .text-link { min-height: 38px; }
+  .study-resource { gap: 10px; padding: 18px 0; }
+}
+

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {fileURLToPath} from 'node:url';
 
@@ -10,6 +11,10 @@ vm.createContext(context);
 for(const name of ['content.js','app.js'])vm.runInContext(fs.readFileSync(path.join(root,name),'utf8'),context,{filename:name});
 const site=context.window.EmbedizSite;
 const data=context.window.EMBEDIZ;
+const versioned=new Map(['styles.css','content.js','app.js'].map(file=>{
+  const version=createHash('sha256').update(fs.readFileSync(path.join(root,file))).digest('hex').slice(0,12);
+  return [file,file+'?v='+version];
+}));
 const shell=fs.readFileSync(path.join(root,'src/page.html'),'utf8');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const organization={'@type':'Organization','@id':siteURL+'#organization',name:'Embediz',url:siteURL,description:site.pages[0].description};
@@ -42,7 +47,7 @@ for(const page of outputPages){
     .replace(/<meta property="og:title"[^>]*>/,`<meta property="og:title" content="${esc(page.title)}">`)
     .replace(/<meta property="og:description"[^>]*>/,`<meta property="og:description" content="${esc(page.description)}">`)
     .replace(/<meta property="og:type"[^>]*>/,`<meta property="og:type" content="${page.note?'article':'website'}">`)
-    .replace(/(href|src)="\.\/(assets\/favicon\.svg|styles\.css|content\.js|app\.js)"/g,(_,attr,file)=>`${attr}="${base}${file}"`);
+    .replace(/(href|src)="\.\/(assets\/favicon\.svg|styles\.css|content\.js|app\.js)"/g,(_,attr,file)=>`${attr}="${base}${versioned.get(file)||file}"`);
   const extra=[
     `<meta name="embediz-root" content="${base}">`,
     `<meta name="robots" content="${page.notFound?'noindex,follow':'index,follow,max-image-preview:large'}">`,
