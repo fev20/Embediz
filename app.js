@@ -5,6 +5,10 @@ const study = data.projects.find(p=>p.id==='secure-boot');
 const schedule = study?.topics?.map(t=>t.title+' · '+t.period).join(' / ');
 const planNote = data.notes.find(n=>n.id==='beyond-doom');
 if(planNote && study?.topics) planNote.sections = study.topics.map(t=>({title:t.title+' · '+t.period,text:t.summary}));
+const phaseLabel=project=>Number(project.number)+'차';
+const orderedNotes=data.projects.flatMap(project=>
+  data.notes.filter(note=>note.project===project.id).map(note=>({project,note}))
+);
 const main = typeof document === 'undefined' ? null : document.getElementById('main');
 const arrow = '<span aria-hidden="true">↗</span>';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -48,11 +52,14 @@ function researchDates(topics){
   return `<dl class="research-dates">${topics.map(t=>`<div><dt>${esc(t.title)}</dt><dd>${esc(t.period)}</dd></div>`).join('')}</dl>`;
 }
 function projectCard(p){return `<a class="project-card reveal" href="#/project/${p.id}"><div class="project-visual ${p.image}"><span class="visual-number">PROJECT ${p.number} / ${p.year}</span>${projectArt(p)}<span class="visual-label">${p.image==='camera'?'PROOF OF EXECUTION':'FIRMWARE / HARDWARE'}</span></div><div class="project-content"><div class="project-topline"><span class="status ${p.status}">${p.statusLabel}</span><span class="project-period">${p.topics?'EMBEDIZ 2차':esc(p.period)}</span></div><h3>${esc(p.title)}${arrow}</h3><p>${esc(p.description)}</p>${p.topics?researchDates(p.topics):tags(p.tags)}</div></a>`;}
-function noteRow(n){return `<a class="note-row reveal" href="#/note/${n.id}"><span class="note-category">${esc(n.category)}</span><div><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p></div><span class="note-date">${n.updated||n.date}</span><span class="note-arrow" aria-hidden="true">↗</span></a>`;}
+function noteRow(n,project){
+  const category=project?phaseLabel(project)+' · '+n.category:n.category;
+  return `<a class="note-row reveal" href="#/note/${n.id}"><span class="note-category">${esc(category)}</span><div><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p></div><span class="note-date">${n.updated||n.date}</span><span class="note-arrow" aria-hidden="true">↗</span></a>`;
+}
 function home(){return `<section class="hero"><div class="container"><div class="hero-grid"><div class="hero-copy reveal"><div class="eyebrow"><span class="dot"></span> 임베디드 보안 · 펌웨어 분석 연구팀</div><h1>작은 기기 안에서,<br>더 큰 <span class="accent">가능성을.</span></h1><p>Embediz는 임베디드 보안과 하드웨어·펌웨어를<br>탐구하는 연구팀입니다. 홈캠 펌웨어 분석과<br>임베디드 기기 대상 DOOM 포팅 과정을 기록합니다.</p><div class="actions"><a class="button" href="#/research">프로젝트 둘러보기 ${arrow}</a><button class="text-link" data-video><span class="play-circle" aria-hidden="true">▶</span> DOOM 시연 보기</button></div></div><div class="hero-art reveal">${boardArt()}</div></div><div class="hero-meta"><div class="meta-intro"><span class="cross">+</span><span>TAKE IT APART.<br>MAKE IT DO MORE.</span></div><div class="meta-item"><strong>08</strong><span>함께 시작한 연구자</span></div><div class="meta-item"><strong>MIPS32</strong><span>첫 번째 실행 환경</span></div><div class="meta-item"><strong>2026—</strong><span>이어지는 탐구</span></div></div></div></section>
 <section class="section projects-section"><div class="container"><div class="section-head"><div>${eyebrow('01','SELECTED PROJECTS')}<h2>홈캠에서 시작한 연구.</h2></div><a class="text-link" href="#/research">전체 프로젝트 ${arrow}</a></div><div class="project-grid">${data.projects.map(projectCard).join('')}</div></div></section>
 <section class="section"><div class="container about-split"><div>${eyebrow('02','WHAT WE EXPLORE')}<h2>동작을 이해하면,<br><span>다음 가능성</span>이 보입니다.</h2></div><div class="about-copy"><p>“이 카메라에서 DOOM이 돌아갈까?”<br>하나의 질문에서 시작해 하드웨어와 펌웨어를 분석하고,<br>직접 코드를 올려 실행 환경을 이해합니다.</p><div class="research-areas"><div><span>01 / ANALYZE</span><h3>하드웨어·펌웨어 분석</h3><p>칩과 파티션, 부팅 과정이<br>이어지는 구조를 읽습니다.</p></div><div><span>02 / IMPLEMENT</span><h3>임베디드 DOOM 포팅</h3><p>분석한 환경 위에서<br>프로그램을 실행합니다.</p></div><div><span>03 / QUESTION</span><h3>임베디드 보안</h3><p>동작하는 이유에서<br>보호하는 원리로 나아갑니다.</p></div></div></div></div></section>
-<section class="section notes-section"><div class="container"><div class="section-head"><div>${eyebrow('03','RESEARCH NOTES')}<h2>과정도, 연구의 일부.</h2></div><a class="text-link" href="#/notes">모든 기록 ${arrow}</a></div><div class="note-list">${data.notes.map(noteRow).join('')}</div></div></section>
+<section class="section notes-section"><div class="container"><div class="section-head"><div>${eyebrow('03','RESEARCH NOTES')}<h2>과정도, 연구의 일부.</h2></div><a class="text-link" href="#/notes">모든 기록 ${arrow}</a></div><div class="note-list">${orderedNotes.map(({project,note})=>noteRow(note,project)).join('')}</div></div></section>
 <div class="container banner-wrap"><div class="next-banner"><div><div class="eyebrow"><span class="live-dot"></span> EMBEDIZ / 02</div><h2>홈캠 펌웨어와 하드웨어 보안 연구</h2><p>${esc(schedule)}</p></div><a class="text-link" href="#/project/secure-boot">2차 연구 주제와 일정 ${arrow}</a></div></div>`;}
 function directoryIntro(num, label, title, text){
   return `<header class="page-heading directory-heading">
@@ -81,7 +88,7 @@ function topicCards(p,linked=false){
   }).join('');
 }
 function projectHeading(p){
-  return `Embediz ${Number(p.number)}차 · ${p.shortTitle||p.title}`;
+  return `Embediz ${phaseLabel(p)} · ${p.shortTitle||p.title}`;
 }
 function projectListing(list){
   return list.map(p=>{
@@ -97,7 +104,7 @@ function projectListing(list){
   }).join('');
 }
 function projects(){
-  const states=[['all','전체'],...data.projects.map(p=>[p.id,Number(p.number)+'차'])];
+  const states=[['all','전체'],...data.projects.map(p=>[p.id,phaseLabel(p)])];
   return `<div class="container directory">
     ${directoryIntro('01','RESEARCH PROJECTS','프로젝트','1차 DOOM 포팅 결과와 2차 홈캠 보안 연구 계획을 소개합니다.')}
     <div class="filter-bar">
@@ -147,13 +154,13 @@ function studyDetail(p){
     </nav>
   </div>`;
 }
-const noteEntries=data.notes.flatMap(n=>n===planNote
-  ? study.topics.map((topic,index)=>({note:n,topic,index}))
-  : [{note:n}]);
+const noteEntries=orderedNotes.flatMap(({project,note})=>note===planNote
+  ? project.topics.map((topic,index)=>({project,note,topic,index}))
+  : [{project,note}]);
 function noteEntry({note,topic,index}){
   if(!topic)return noteRow(note);
   return `<a class="note-row topic-note" data-topic="${topic.id}" href="${noteLink(index)}">
-    <span class="note-category">2차 · 연구 계획</span>
+    <span class="note-category">연구 계획</span>
     <div><h3>${esc(topic.title)}</h3>
       <p>${esc(topic.summary)}</p>
       <span class="note-period">${esc(topic.period)}</span>
@@ -161,10 +168,21 @@ function noteEntry({note,topic,index}){
     <span class="note-date">수정 · ${note.updated||note.date}</span><span class="note-arrow" aria-hidden="true">↗</span>
   </a>`;
 }
+function noteListing(entries){
+  return data.projects.map(project=>{
+    const rows=entries.filter(entry=>entry.project===project);
+    if(!rows.length)return '';
+    const id='notes-'+project.id;
+    return `<section class="note-group" aria-labelledby="${esc(id)}">
+      ${directoryTitle(id,projectHeading(project),'project/'+project.id,'프로젝트 자세히 보기')}
+      <div class="note-list">${rows.map(noteEntry).join('')}</div>
+    </section>`;
+  }).join('');
+}
 function notes(){
-  const categories=['전체','2차 연구','펌웨어','하드웨어','DOOM 포팅'];
+  const categories=['전체',...data.projects.map(phaseLabel),'DOOM 포팅','펌웨어','하드웨어'];
   return `<div class="container directory">
-    ${directoryIntro('03','RESEARCH NOTES','연구 기록','2차 홈캠 보안 연구의 분야별 계획과 1차 프로젝트의 기술 기록을 모았습니다.')}
+    ${directoryIntro('03','RESEARCH NOTES','연구 기록','1차 DOOM 포팅의 기술 기록과 2차 홈캠 보안 연구의 분야별 계획을 모았습니다.')}
     <div class="filter-bar">
       <div class="filters" role="group" aria-label="연구 기록 분류">
         ${categories.map((x,i)=>`<button class="filter${i===0?' active':''}" data-note-filter="${x}" aria-pressed="${i===0}">${x}</button>`).join('')}
@@ -175,7 +193,7 @@ function notes(){
     </div>
     <section class="listing" aria-label="연구 기록 목록">
       <p id="note-count" class="result-count" aria-live="polite">${noteEntries.length}개 항목</p>
-      <div class="note-list" id="note-results">${noteEntries.map(noteEntry).join('')}</div>
+      <div id="note-results">${noteListing(noteEntries)}</div>
     </section>
   </div>`;
 }
@@ -251,8 +269,8 @@ const pageDefinitions = [
     'doom-camera':'임베디드 기기 DOOM 포팅·홈캠 펌웨어 분석 | Embediz',
     'secure-boot':'Embediz 2차 · 홈캠 펌웨어와 하드웨어 보안 연구 | Embediz'
   })[p.id]||p.title+' | Embediz',description:p.description,project:p.id})),
-  {key:'notes',path:'notes/',nav:'notes',title:'연구 기록 · 펌웨어와 하드웨어 | Embediz',description:'2차 홈캠 보안 연구의 분야별 계획과 1차 DOOM 포팅 기록을 주제와 일정으로 검색할 수 있습니다.'},
-  ...data.notes.map(n=>({key:'note/'+n.id,path:'notes/'+n.id+'/',nav:'notes',title:({
+  {key:'notes',path:'notes/',nav:'notes',title:'연구 기록 · DOOM 포팅과 홈캠 보안 연구 | Embediz',description:'1차 DOOM 포팅 기록과 2차 홈캠 보안 연구 계획을 주제와 일정으로 검색할 수 있습니다.'},
+  ...orderedNotes.map(({note:n})=>({key:'note/'+n.id,path:'notes/'+n.id+'/',nav:'notes',title:({
     'firmware-map':'홈캠 펌웨어 분석: 이미지에서 실행 환경까지 | Embediz',
     'camera-to-browser':'MIPS DOOM 포팅: WebSocket 화면·입력 연결 | Embediz',
     'beyond-doom':'Embediz 2차 연구 주제와 일정 | 연구 기록'
@@ -290,18 +308,18 @@ function redirectLegacyRoute(){
 
 function filterNotes(){
   const terms=document.getElementById('note-search').value.trim().toLocaleLowerCase().split(/\s+/);
-  const matches=noteEntries.filter(({note,topic})=>{
-    const tags=topic?['2차 연구',topic.title.split(' ')[0]]:[note.category.replace(' 분석','')];
+  const matches=noteEntries.filter(({project,note,topic})=>{
+    const tags=[phaseLabel(project),topic?topic.title.split(' ')[0]:note.category.replace(' 분석','')];
     if(activeNoteFilter!=='전체'&&!tags.includes(activeNoteFilter))return false;
     const fields=topic
-      ? ['Embediz 2차 홈캠 보안 Secure Boot',topic.id,topic.title,topic.period,topic.summary]
-      : ['1차',note.title,note.summary,...note.sections.flatMap(s=>[s.title,s.text])];
-    const text=[...tags, ...fields, note.category, note.date, note.updated].join(' ').toLocaleLowerCase();
+      ? ['Secure Boot',topic.id,topic.title,topic.period,topic.summary]
+      : [note.title,note.summary,...note.sections.flatMap(s=>[s.title,s.text])];
+    const text=[projectHeading(project), ...tags, ...fields, note.category, note.date, note.updated].join(' ').toLocaleLowerCase();
     return terms.every(q=>text.includes(q));
   });
   const results=document.getElementById('note-results');
   results.innerHTML=matches.length
-    ? rewriteLinks(matches.map(noteEntry).join(''),basePath)
+    ? rewriteLinks(noteListing(matches),basePath)
     : '<div class="empty-state"><h3>일치하는 기록이 없습니다.</h3><button class="button secondary" data-reset-notes>검색 초기화</button></div>';
   document.getElementById('note-count').textContent=matches.length+'개 항목';
 }

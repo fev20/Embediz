@@ -75,7 +75,7 @@ const published=fs.readdirSync(projectsDir,{withFileTypes:true})
   .filter(item=>item.isDirectory() && fs.existsSync(path.join(projectsDir,item.name,'index.html')))
   .map(item=>item.name).sort();
 assert.deepEqual(published,[...orderedProjects].sort(),'Stale or missing project page');
-for(const route of ['projects','members','resources']){
+for(const route of ['projects','notes','members','resources']){
   const html=fs.readFileSync(path.join(root,route,'index.html'),'utf8');
   const headings=[...html.matchAll(/<h2\b[^>]*>Embediz (\d+)차/g)].map(match=>match[1]);
   assert.deepEqual(headings,['1','2'],`Incorrect project order on /${route}/`);
@@ -84,3 +84,15 @@ const listing=fs.readFileSync(path.join(projectsDir,'index.html'),'utf8');
 assert.deepEqual([...listing.matchAll(/data-project-filter="([^"]+)"/g)].map(m=>m[1]),['all',...orderedProjects]);
 assert.match(listing,/id="project-count"[^>]*>프로젝트 2개</);
 console.log('Verified project order, filter options, project count and published directories.');
+const notes=fs.readFileSync(path.join(root,'notes','index.html'),'utf8');
+const filters=[...notes.matchAll(/data-note-filter="([^"]+)"/g)].map(m=>m[1]);
+assert.deepEqual(filters.slice(0,3),['전체','1차','2차']);
+const notePaths=html=>[...html.matchAll(/class="note-row[^"]*"[^>]*href="[^"]*?notes\/([^"]+)"/g)].map(m=>m[1]);
+const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const inOrder=orderedProjects.flatMap(id=>Array.from(context.window.EMBEDIZ.notes)
+  .filter(note=>note.project===id).map(note=>note.id+'/'));
+assert.equal(inOrder.length,context.window.EMBEDIZ.notes.length);
+assert.deepEqual(notePaths(home),inOrder);
+assert.deepEqual(notePaths(notes),inOrder.flatMap(path=>path==='beyond-doom/'
+  ? Array.from(study.topics,(_,index)=>path+'#note-'+index) : [path]));
+console.log('Verified home and research note links in project order.');

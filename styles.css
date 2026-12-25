@@ -108,6 +108,9 @@
 .directory-study .project-content { justify-content: center; }
 .directory-study .project-content > p { max-width: none; font-size: 14px; color: #525b51; text-wrap: pretty; }
 #note-count { margin-bottom: 18px; }
+.note-group + .note-group { margin-top: clamp(32px, 4vw, 50px); }
+.note-group .directory-title { margin-bottom: 18px; }
+.notes-section .note-category { text-wrap: balance; }
 .topic-note .note-category { font-weight: 600; }
 .note-period, .field-date { display: inline-block; color: var(--green); font-size: 13px; font-weight: 600; margin-top: 12px; font-variant-numeric: tabular-nums; }
 [data-topic="hardware"] .note-period, .team-field:nth-child(2) .field-date, .study-resource:nth-of-type(2) .field-date { color: #76512d; }
