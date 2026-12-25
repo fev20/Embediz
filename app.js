@@ -43,12 +43,11 @@ function secureArt(){
 let lines='';for(let i=0;i<7;i++) lines+=`<path d="M${230+i*24} 110V${55-i*5}h50M${230+i*24} 215v${26+i*5}h-35M200 ${122+i*13}h-${25+i*8}v-25M394 ${122+i*13}h${25+i*8}v25"/>`;
 return `<svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Secure Boot를 상징하는 칩과 잠금장치"><g stroke="#bdc7b3" stroke-width="1" fill="none" opacity=".75">${lines}<circle cx="300" cy="160" r="118" stroke-dasharray="3 7"/><circle cx="300" cy="160" r="140" stroke-dasharray="2 8"/></g><rect x="200" y="105" width="195" height="115" rx="4" fill="#cdd6c2" stroke="#9cae8e"/><rect x="212" y="117" width="171" height="91" rx="2" fill="#dfe5d6" stroke="#b5c3a7"/><path d="M280 150v-14a18 18 0 0 1 36 0v14" stroke="#647e53" stroke-width="5" fill="none"/><rect x="272" y="148" width="52" height="40" rx="4" fill="#6c8359"/><circle cx="298" cy="165" r="4" fill="#dce6d3"/><path d="M298 168v8" stroke="#dce6d3" stroke-width="3"/><rect x="346" y="190" width="74" height="28" fill="#e4ecda" stroke="#9eaf8c"/><text x="383" y="208" text-anchor="middle" font-family="monospace" font-size="9" fill="#647b51">EMBEDIZ 02</text></svg>`;
 }
-function glitchArt(){return `<svg viewBox="0 0 620 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="글리칭과 프로그램 실행을 상징하는 개념 일러스트"><g fill="none" stroke="#b3a792" opacity=".45"><path d="M70 70h480M70 120h480M70 170h480M70 220h480M120 45v210M220 45v210M320 45v210M420 45v210M520 45v210"/><rect x="70" y="45" width="480" height="210" rx="5"/></g><path d="M88 150h100v-43h58v84h20v-84h65v43h65v-43h60v43h75" fill="none" stroke="#b65936" stroke-width="3"/><circle cx="255" cy="190" r="7" fill="#b65936"/><path d="M255 200v32h100" fill="none" stroke="#b65936" stroke-dasharray="3 4"/><rect x="355" y="217" width="160" height="29" rx="2" fill="#ede6da" stroke="#bba88e"/><text x="435" y="236" text-anchor="middle" font-family="monospace" font-size="10" fill="#866448">GLITCH → DOOM / PLAN</text><text x="90" y="78" font-family="monospace" font-size="9" fill="#8c7960">SUMMER 2027 / TENTATIVE</text></svg>`;}
-function projectArt(p){return p.image==='camera'?cameraArt():p.image==='glitch'?glitchArt():secureArt();}
+function projectArt(p){return p.image==='camera'?cameraArt():secureArt();}
 function researchDates(topics){
   return `<dl class="research-dates">${topics.map(t=>`<div><dt>${esc(t.title)}</dt><dd>${esc(t.period)}</dd></div>`).join('')}</dl>`;
 }
-function projectCard(p){return `<a class="project-card reveal" href="#/project/${p.id}"><div class="project-visual ${p.image}"><span class="visual-number">PROJECT ${p.number} / ${p.year}</span>${projectArt(p)}<span class="visual-label">${p.image==='camera'?'PROOF OF EXECUTION':p.image==='glitch'?'SUMMER / TENTATIVE PLAN':'FIRMWARE / HARDWARE'}</span></div><div class="project-content"><div class="project-topline"><span class="status ${p.status}">${p.statusLabel}</span><span class="project-period">${p.topics?'EMBEDIZ 2차':esc(p.period)}</span></div><h3>${esc(p.title)}${arrow}</h3><p>${esc(p.description)}</p>${p.topics?researchDates(p.topics):tags(p.tags)}</div></a>`;}
+function projectCard(p){return `<a class="project-card reveal" href="#/project/${p.id}"><div class="project-visual ${p.image}"><span class="visual-number">PROJECT ${p.number} / ${p.year}</span>${projectArt(p)}<span class="visual-label">${p.image==='camera'?'PROOF OF EXECUTION':'FIRMWARE / HARDWARE'}</span></div><div class="project-content"><div class="project-topline"><span class="status ${p.status}">${p.statusLabel}</span><span class="project-period">${p.topics?'EMBEDIZ 2차':esc(p.period)}</span></div><h3>${esc(p.title)}${arrow}</h3><p>${esc(p.description)}</p>${p.topics?researchDates(p.topics):tags(p.tags)}</div></a>`;}
 function noteRow(n){return `<a class="note-row reveal" href="#/note/${n.id}"><span class="note-category">${esc(n.category)}</span><div><h3>${esc(n.title)}</h3><p>${esc(n.summary)}</p></div><span class="note-date">${n.updated||n.date}</span><span class="note-arrow" aria-hidden="true">↗</span></a>`;}
 function home(){return `<section class="hero"><div class="container"><div class="hero-grid"><div class="hero-copy reveal"><div class="eyebrow"><span class="dot"></span> 임베디드 보안 · 펌웨어 분석 연구팀</div><h1>작은 기기 안에서,<br>더 큰 <span class="accent">가능성을.</span></h1><p>Embediz는 임베디드 보안과 하드웨어·펌웨어를<br>탐구하는 연구팀입니다. 홈캠 펌웨어 분석과<br>임베디드 기기 대상 DOOM 포팅 과정을 기록합니다.</p><div class="actions"><a class="button" href="#/research">프로젝트 둘러보기 ${arrow}</a><button class="text-link" data-video><span class="play-circle" aria-hidden="true">▶</span> DOOM 시연 보기</button></div></div><div class="hero-art reveal">${boardArt()}</div></div><div class="hero-meta"><div class="meta-intro"><span class="cross">+</span><span>TAKE IT APART.<br>MAKE IT DO MORE.</span></div><div class="meta-item"><strong>08</strong><span>함께 시작한 연구자</span></div><div class="meta-item"><strong>MIPS32</strong><span>첫 번째 실행 환경</span></div><div class="meta-item"><strong>2026—</strong><span>이어지는 탐구</span></div></div></div></section>
 <section class="section projects-section"><div class="container"><div class="section-head"><div>${eyebrow('01','SELECTED PROJECTS')}<h2>홈캠에서 시작한 연구.</h2></div><a class="text-link" href="#/research">전체 프로젝트 ${arrow}</a></div><div class="project-grid">${data.projects.map(projectCard).join('')}</div></div></section>
@@ -81,19 +80,26 @@ function topicCards(p,linked=false){
       : `<section class="study-topic" id="${esc(t.id)}" aria-labelledby="title-${esc(t.id)}">${content}</section>`;
   }).join('');
 }
+function projectHeading(p){
+  return `Embediz ${Number(p.number)}차 · ${p.shortTitle||p.title}`;
+}
 function projectListing(list){
-  const others=list.filter(p=>p.id!==study.id);
-  const current=list.includes(study)?`<section class="directory-study" aria-labelledby="current-research">
-    ${directoryTitle('current-research','Embediz 2차 · 홈캠 보안 연구','project/'+study.id,'프로젝트 자세히 보기')}
-    <p class="directory-subtitle">${esc(study.subtitle)}</p>
-    <div class="study-topics">${topicCards(study,true)}</div>
-  </section>`:'';
-  return current+(others.length?`<div class="project-grid other-projects">${others.map(projectCard).join('')}</div>`:'');
+  return list.map(p=>{
+    const heading=p.topics?'current-research':'project-'+p.id;
+    const content=p.topics
+      ? `<p class="directory-subtitle">${esc(p.subtitle)}</p>
+         <div class="study-topics">${topicCards(p,true)}</div>`
+      : projectCard(p);
+    return `<section class="directory-study" aria-labelledby="${esc(heading)}">
+      ${directoryTitle(heading,projectHeading(p),'project/'+p.id,'프로젝트 자세히 보기')}
+      ${content}
+    </section>`;
+  }).join('');
 }
 function projects(){
-  const states=[['all','전체'],['planned','2차 연구'],['completed','완료'],['tentative','잠정 계획']];
+  const states=[['all','전체'],...data.projects.map(p=>[p.id,Number(p.number)+'차'])];
   return `<div class="container directory">
-    ${directoryIntro('01','RESEARCH PROJECTS','프로젝트','홈캠 보안 연구와 1차 DOOM 포팅 결과를 소개합니다.')}
+    ${directoryIntro('01','RESEARCH PROJECTS','프로젝트','1차 DOOM 포팅 결과와 2차 홈캠 보안 연구 계획을 소개합니다.')}
     <div class="filter-bar">
       <div class="filters" role="group" aria-label="프로젝트 분류">
         ${states.map(([id,label],i)=>`<button class="filter${i===0?' active':''}" data-project-filter="${id}" aria-pressed="${i===0}">${label}</button>`).join('')}
@@ -104,13 +110,13 @@ function projects(){
   </div>`;
 }
 function projectCount(list){
-  return list.reduce((sum,p)=>sum+(p.topics?.length||1),0)+'개 항목';
+  return `프로젝트 ${list.length}개`;
 }
 const section = (id,num,title,body) => `<section id="${id}" class="article-section"><span class="section-number">${num}</span><h2>${title}</h2>${body}</section>`;
 function projectDetail(id){
 const p=data.projects.find(x=>x.id===id);if(!p)return notFound();
-const doom=p.id==='doom-camera';
-if(!doom)return followupDetail(p);
+if(p.topics)return studyDetail(p);
+if(p.id!=='doom-camera')return notFound();
 const toc=[['overview','프로젝트 소개'],['process','분석과 구현'],['architecture','실행 구조'],['results','확인한 결과'],['demo','시연 영상']];
 const contents=
 section('overview','01','카메라의 새로운 실행 환경',`<p>화이트햇 스쿨 4기 2차 교육과정에서 진행한 Embediz 프로젝트입니다. JOOAN 홈캠의 하드웨어와 펌웨어를 분석하고, 기존에 제공되지 않던 외부 프로그램인 DOOM을 기기에서 실행했습니다.</p><p>화면과 입력, 파일과 타이머를 함께 사용하는 DOOM을 포팅하며 단순한 파일 변경을 넘어 기기의 실행 환경을 이해하고 연결하는 과정을 경험했습니다.</p>`)+
@@ -140,11 +146,6 @@ function studyDetail(p){
       <a class="text-link" href="#/note/${planNote.id}">2차 연구 기록 ${arrow}</a>
     </nav>
   </div>`;
-}
-function followupDetail(p){
-if(p.topics)return studyDetail(p);
-const d=p.details;
-return `<div class="container"><header class="page-heading">${breadcrumb(p.subtitle,'프로젝트')}<div class="project-heading"><div><span class="status ${p.status}">${esc(p.statusLabel)}</span><h1>${esc(p.title)}</h1><p class="subtitle">${esc(p.subtitle)}</p></div></div></header><dl class="detail-summary"><div><dt>PERIOD</dt><dd>${esc(p.period)}</dd></div><div><dt>PLATFORM</dt><dd>Secure Boot 적용 홈캠</dd></div><div><dt>SCOPE</dt><dd>${esc(d.focus)}</dd></div><div><dt>CONTEXT</dt><dd>${esc(d.context)}</dd></div></dl><div class="detail-hero ${p.image==='glitch'?'glitch-hero':'secure-hero'}"><div class="detail-hero-copy"><div class="eyebrow">PROJECT ${p.number} / ${p.status==='tentative'?'TENTATIVE':'IN PREPARATION'}</div><h2>${esc(d.heroTitle)}</h2><p>${esc(d.heroDescription)}</p>${tags(p.tags)}</div>${projectArt(p)}</div><div class="article-layout"><aside class="article-toc" aria-label="페이지 목차"><span class="eyebrow">ON THIS PAGE</span>${d.sections.map(s=>`<a href="#/project/${p.id}" data-scroll="${s.id}">${esc(s.title)}</a>`).join('')}</aside><article>${d.sections.map((s,i)=>section(s.id,String(i+1).padStart(2,'0'),esc(s.title),s.paragraphs.map(t=>`<p>${esc(t)}</p>`).join(''))).join('')}<a class="note-related" href="#/project/${d.related.project}"><div><small>연결되는 프로젝트</small><h3>${esc(d.related.label)}</h3></div>${arrow}</a><p class="source-note" style="margin-top:30px">연구 계획 반영: 2026.11.13</p></article></div></div>`;
 }
 const noteEntries=data.notes.flatMap(n=>n===planNote
   ? study.topics.map((topic,index)=>({note:n,topic,index}))
@@ -202,12 +203,12 @@ function team(){
       <span class="field-date">${esc(t.period)}</span></div>
   </a>`).join('');
   return `<div class="container directory">
-    ${directoryIntro('04','PEOPLE OF EMBEDIZ','구성원','2차 연구팀의 연구 주제와 일정, 1차 프로젝트에 참여한 구성원을 소개합니다.')}
+    ${directoryIntro('04','PEOPLE OF EMBEDIZ','구성원','1차 프로젝트에 참여한 구성원과 2차 연구팀의 연구 주제와 일정을 소개합니다.')}
+    ${data.teams.filter(group=>group.members.length).map(roster).join('')}
     <section class="team-fields" aria-labelledby="team-secure-boot">
-      ${directoryTitle('team-secure-boot','Embediz 2차 · 홈캠 보안 연구','project/'+study.id,'프로젝트 자세히 보기')}
+      ${directoryTitle('team-secure-boot',projectHeading(study),'project/'+study.id,'프로젝트 자세히 보기')}
       <div class="field-grid">${groups}</div>
     </section>
-    ${data.teams.filter(group=>group.members.length).map(roster).join('')}
   </div>`;
 }
 function resources(){
@@ -223,27 +224,32 @@ function resources(){
     </div>
   </article>`).join('');
   return `<div class="container directory">
-    ${directoryIntro('05','RESOURCES & FAQ','자료실','홈캠 보안 연구 계획과 1차 프로젝트의 시연 영상, 기술 자료를 모았습니다.')}
-    <section class="resource-plan" aria-labelledby="research-resources">
-      ${directoryTitle('research-resources','Embediz 2차 · 홈캠 보안 연구','project/'+study.id,'프로젝트 자세히 보기')}
-      ${items}
-    </section>
+    ${directoryIntro('05','RESOURCES & FAQ','자료실','1차 DOOM 포팅의 시연 영상과 기술 자료, 2차 홈캠 보안 연구 계획을 모았습니다.')}
     <section aria-labelledby="demo-resources">
       ${directoryTitle('demo-resources','Embediz 1차 · DOOM 포팅','notes','모든 연구 기록')}
       <div class="resource-grid"><article class="resource-card"><div class="resource-icon">▷</div><div class="eyebrow">VIDEO / PROJECT 01</div><h2>홈캠 DOOM 실기기 시연</h2><p>실제 카메라에서 실행한 DOOM이 브라우저에 표시되는 시연 영상의 게임 화면 발췌본입니다.</p><button class="text-link" data-video>시연 영상 재생 ${arrow}</button></article><article class="resource-card"><div class="resource-icon">{ }</div><div class="eyebrow">TECHNICAL OVERVIEW</div><h2>포팅 구조와 구현 기록</h2><p>펌웨어 분석, 크로스컴파일, 화면·입력 연결과 실기기 검증 결과를 정리했습니다.</p><a class="text-link" href="#/project/doom-camera">프로젝트 상세 보기 ${arrow}</a></article></div>
     </section>
-    <a class="other-plan text-link" href="#/project/glitch-doom">여름방학 후속 프로젝트 · 잠정 계획 ${arrow}</a>
-    <section class="faq"><h2>자주 묻는 질문</h2><details><summary>Embediz 2차 연구 일정은 어떻게 되나요?</summary>${researchDates(study.topics)}</details><details><summary>DOOM은 브라우저에서 실행되나요?</summary><p>DOOM 자체는 JOOAN 홈캠의 MIPS CPU에서 실행됩니다. 브라우저는 WebSocket으로 받은 화면을 Canvas에 표시하고 키 입력을 기기로 전달합니다.</p></details><details><summary>카메라의 기본 앱에서도 DOOM을 볼 수 있나요?</summary><p>현재 구현은 별도 브라우저 페이지로 화면을 전달합니다. 카메라 센서와 인코더를 거치는 기본 영상 경로에 DOOM 화면을 넣는 방식은 구현 결과에 포함되지 않습니다.</p></details><details><summary>Embediz 2차는 화이트햇 스쿨의 다음 교육과정인가요?</summary><p>Embediz 2차는 화이트햇 스쿨 수료 후 팀이 자율적으로 준비하는 연구입니다.</p></details><details><summary>소스 코드와 전체 보고서는 어디서 볼 수 있나요?</summary><p>DOOM 포팅 프로젝트 상세 페이지 상단의 GitHub 저장소에서 공개된 소스 코드와 자료를 확인할 수 있습니다. 이 사이트에서는 프로젝트 요약과 최종 시연 영상을 제공합니다. 후속 프로젝트의 자료 공개 범위는 추후 정리합니다.</p></details><details><summary>현재 사이트에서 직접 DOOM을 플레이할 수 있나요?</summary><p>이 사이트는 연구 소개와 기록을 위한 페이지입니다. 실제 카메라에 접속하는 플레이 기능은 제공하지 않으며, 실기기 동작은 시연 영상으로 확인할 수 있습니다.</p></details></section>
+    <section class="resource-plan" aria-labelledby="research-resources">
+      ${directoryTitle('research-resources',projectHeading(study),'project/'+study.id,'프로젝트 자세히 보기')}
+      ${items}
+    </section>
+    <section class="faq"><h2>자주 묻는 질문</h2>
+      <details><summary>DOOM은 브라우저에서 실행되나요?</summary><p>DOOM 자체는 JOOAN 홈캠의 MIPS CPU에서 실행됩니다. 브라우저는 WebSocket으로 받은 화면을 Canvas에 표시하고 키 입력을 기기로 전달합니다.</p></details>
+      <details><summary>카메라의 기본 앱에서도 DOOM을 볼 수 있나요?</summary><p>현재 구현은 별도 브라우저 페이지로 화면을 전달합니다. 카메라 센서와 인코더를 거치는 기본 영상 경로에 DOOM 화면을 넣는 방식은 구현 결과에 포함되지 않습니다.</p></details>
+      <details><summary>현재 사이트에서 직접 DOOM을 플레이할 수 있나요?</summary><p>이 사이트는 연구 소개와 기록을 위한 페이지입니다. 실제 카메라에 접속하는 플레이 기능은 제공하지 않으며, 실기기 동작은 시연 영상으로 확인할 수 있습니다.</p></details>
+      <details><summary>소스 코드와 전체 보고서는 어디서 볼 수 있나요?</summary><p>DOOM 포팅 프로젝트 상세 페이지 상단의 GitHub 저장소에서 공개된 소스 코드와 자료를 확인할 수 있습니다. 이 사이트에서는 프로젝트 요약과 최종 시연 영상을 제공합니다.</p></details>
+      <details><summary>Embediz 2차는 화이트햇 스쿨의 다음 교육과정인가요?</summary><p>Embediz 2차는 화이트햇 스쿨 수료 후 팀이 자율적으로 준비하는 연구입니다.</p></details>
+      <details><summary>Embediz 2차 연구 일정은 어떻게 되나요?</summary>${researchDates(study.topics)}</details>
+    </section>
   </div>`;
 }
 function notFound(){return `<div class="container not-found"><h1>404</h1><h2>이 기록을 찾을 수 없습니다.</h2><p>주소를 확인하거나 프로젝트 목록에서 다시 찾아주세요.</p><a class="button" href="#/research">프로젝트로 이동 ${arrow}</a></div>`;}
 const pageDefinitions = [
   {key:'',path:'',nav:'home',title:'Embediz | 임베디드 보안·펌웨어 분석 연구팀',description:'Embediz는 임베디드 보안과 하드웨어·펌웨어를 탐구하는 연구팀입니다. 홈캠 펌웨어 분석, MIPS 기반 DOOM 포팅, Secure Boot 분석 프로젝트와 연구 기록을 소개합니다.'},
-  {key:'research',path:'projects/',nav:'research',title:'프로젝트 · 홈캠 보안 연구와 DOOM 포팅 | Embediz',description:'Embediz의 2차 펌웨어·하드웨어 연구 주제와 일정, 1차 DOOM 포팅 결과를 소개합니다.'},
+  {key:'research',path:'projects/',nav:'research',title:'프로젝트 · DOOM 포팅과 홈캠 보안 연구 | Embediz',description:'Embediz의 1차 DOOM 포팅 결과와 2차 펌웨어·하드웨어 연구 주제 및 일정을 소개합니다.'},
   ...data.projects.map(p=>({key:'project/'+p.id,path:'projects/'+p.id+'/',nav:'research',title:({
     'doom-camera':'임베디드 기기 DOOM 포팅·홈캠 펌웨어 분석 | Embediz',
-    'secure-boot':'Embediz 2차 · 홈캠 펌웨어와 하드웨어 보안 연구 | Embediz',
-    'glitch-doom':'글리칭을 활용한 DOOM 포팅 계획 | Embediz'
+    'secure-boot':'Embediz 2차 · 홈캠 펌웨어와 하드웨어 보안 연구 | Embediz'
   })[p.id]||p.title+' | Embediz',description:p.description,project:p.id})),
   {key:'notes',path:'notes/',nav:'notes',title:'연구 기록 · 펌웨어와 하드웨어 | Embediz',description:'2차 홈캠 보안 연구의 분야별 계획과 1차 DOOM 포팅 기록을 주제와 일정으로 검색할 수 있습니다.'},
   ...data.notes.map(n=>({key:'note/'+n.id,path:'notes/'+n.id+'/',nav:'notes',title:({
@@ -251,8 +257,8 @@ const pageDefinitions = [
     'camera-to-browser':'MIPS DOOM 포팅: WebSocket 화면·입력 연결 | Embediz',
     'beyond-doom':'Embediz 2차 연구 주제와 일정 | 연구 기록'
   })[n.id]||n.title+' | Embediz',description:n.summary,note:n.id})),
-  {key:'team',path:'members/',nav:'team',title:'구성원 · 프로젝트별 연구팀 | Embediz',description:'Embediz의 2차 펌웨어·하드웨어 연구팀과 1차 DOOM 포팅 프로젝트 참여자를 소개합니다.'},
-  {key:'resources',path:'resources/',nav:'resources',title:'자료실 · 홈캠 보안 연구 계획과 시연 | Embediz',description:'2차 펌웨어와 하드웨어 연구 계획, 1차 DOOM 시연 영상과 기술 기록을 한곳에서 확인하세요.'}
+  {key:'team',path:'members/',nav:'team',title:'구성원 · 프로젝트별 연구팀 | Embediz',description:'Embediz의 1차 DOOM 포팅 프로젝트 참여자와 2차 펌웨어·하드웨어 연구팀을 소개합니다.'},
+  {key:'resources',path:'resources/',nav:'resources',title:'자료실 · DOOM 시연과 홈캠 보안 연구 계획 | Embediz',description:'1차 DOOM 시연 영상과 기술 기록, 2차 펌웨어와 하드웨어 연구 계획을 한곳에서 확인하세요.'}
 ];
 function rewriteLinks(markup,base='./'){
   return markup
@@ -274,7 +280,7 @@ window.EmbedizSite={pages:pageDefinitions,render:renderPage,rewriteLinks};
 // Node uses the same render functions to build complete, crawlable HTML pages.
 if(!main)return;
 const basePath=new URL(document.querySelector('meta[name="embediz-root"]').content,location.href).pathname;
-let activeNoteFilter='전체',activeProjectFilter='all';
+let activeNoteFilter='전체';
 function redirectLegacyRoute(){
   if(!location.hash.startsWith('#/'))return;
   const key=location.hash.slice(2).replace(/\/$/,'');
@@ -312,7 +318,16 @@ if(link.hasAttribute('data-video'))openVideo();
 if(link.classList.contains('dialog-close'))closeVideo();
 if(link.classList.contains('back-top'))window.scrollTo({top:0,behavior:'smooth'});
 if(link.dataset.scroll){e.preventDefault();document.getElementById(link.dataset.scroll)?.scrollIntoView({behavior:'smooth'});}
-if(link.dataset.projectFilter){activeProjectFilter=link.dataset.projectFilter;document.querySelectorAll('[data-project-filter]').forEach(b=>{b.classList.toggle('active',b===link);b.setAttribute('aria-pressed',String(b===link));});const list=data.projects.filter(p=>activeProjectFilter==='all'||(activeProjectFilter==='planned'?p.id===study.id:p.status===activeProjectFilter));document.getElementById('project-results').innerHTML=rewriteLinks(projectListing(list),basePath);document.getElementById('project-count').textContent=projectCount(list);}
+if(link.dataset.projectFilter){
+  const filter=link.dataset.projectFilter;
+  document.querySelectorAll('[data-project-filter]').forEach(b=>{
+    b.classList.toggle('active',b===link);
+    b.setAttribute('aria-pressed',String(b===link));
+  });
+  const list=data.projects.filter(p=>filter==='all'||p.id===filter);
+  document.getElementById('project-results').innerHTML=rewriteLinks(projectListing(list),basePath);
+  document.getElementById('project-count').textContent=projectCount(list);
+}
 if(link.dataset.noteFilter){activeNoteFilter=link.dataset.noteFilter;document.querySelectorAll('[data-note-filter]').forEach(b=>{b.classList.toggle('active',b===link);b.setAttribute('aria-pressed',String(b===link));});filterNotes();}
 if(link.hasAttribute('data-reset-notes')){document.getElementById('note-search').value='';activeNoteFilter='전체';document.querySelectorAll('[data-note-filter]').forEach(b=>{const active=b.dataset.noteFilter==='전체';b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});filterNotes();document.getElementById('note-search').focus();}
 if(link.closest('#mobile-nav'))closeMenu();

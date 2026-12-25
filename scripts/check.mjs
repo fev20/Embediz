@@ -67,3 +67,20 @@ for (const route of ['projects/','notes/','members/','resources/']){
   assert(!html.includes('명단 업데이트 예정'));
 }
 console.log('Verified both fields, dates and deep links across the four directories.');
+
+const orderedProjects=Array.from(context.window.EMBEDIZ.projects,p=>p.id);
+assert.deepEqual(orderedProjects,['doom-camera','secure-boot']);
+const projectsDir=path.join(root,'projects');
+const published=fs.readdirSync(projectsDir,{withFileTypes:true})
+  .filter(item=>item.isDirectory() && fs.existsSync(path.join(projectsDir,item.name,'index.html')))
+  .map(item=>item.name).sort();
+assert.deepEqual(published,[...orderedProjects].sort(),'Stale or missing project page');
+for(const route of ['projects','members','resources']){
+  const html=fs.readFileSync(path.join(root,route,'index.html'),'utf8');
+  const headings=[...html.matchAll(/<h2\b[^>]*>Embediz (\d+)차/g)].map(match=>match[1]);
+  assert.deepEqual(headings,['1','2'],`Incorrect project order on /${route}/`);
+}
+const listing=fs.readFileSync(path.join(projectsDir,'index.html'),'utf8');
+assert.deepEqual([...listing.matchAll(/data-project-filter="([^"]+)"/g)].map(m=>m[1]),['all',...orderedProjects]);
+assert.match(listing,/id="project-count"[^>]*>프로젝트 2개</);
+console.log('Verified project order, filter options, project count and published directories.');

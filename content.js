@@ -69,14 +69,6 @@ window.EMBEDIZ = {
       "context": "펌웨어 연구와 하드웨어 연구",
       "members": [],
       "credits": []
-    },
-    {
-      "id": "glitch-doom",
-      "title": "글리칭을 활용한 DOOM 포팅 프로젝트 구성원",
-      "year": "2027",
-      "context": "여름방학 진행 잠정 계획 · 참여 구성원 미정",
-      "members": [],
-      "credits": []
     }
   ],
   "projects": [
@@ -96,7 +88,8 @@ window.EMBEDIZ = {
         "DOOM"
       ],
       "image": "camera",
-      "repository": "https://github.com/fev20/WHS4_DOOM_project"
+      "repository": "https://github.com/fev20/WHS4_DOOM_project",
+      "shortTitle": "DOOM 포팅"
     },
     {
       "id": "secure-boot",
@@ -127,63 +120,6 @@ window.EMBEDIZ = {
           "summary": "홈캠의 하드웨어 구조와 보안 특성을 분석합니다."
         }
       ]
-    },
-    {
-      "id": "glitch-doom",
-      "number": "03",
-      "status": "tentative",
-      "statusLabel": "잠정 계획",
-      "year": "2027",
-      "period": "2027 여름방학 · 잠정",
-      "title": "글리칭을 활용한 DOOM 포팅",
-      "subtitle": "홈캠 분석 결과를 바탕으로 한 글리칭 적용 및 DOOM 포팅",
-      "description": "홈캠 분석을 바탕으로 한 별도 후속 프로젝트입니다. 2027년 여름방학에 진행하는 방안을 검토하고 있습니다.",
-      "tags": [
-        "글리칭",
-        "DOOM",
-        "후속 연구"
-      ],
-      "image": "glitch",
-      "details": {
-        "heroTitle": "분석에서, 다음 실험으로.",
-        "heroDescription": "홈캠 보안 연구와 별도로 검토 중인 여름방학 프로젝트입니다.",
-        "context": "여름방학 후속 연구 · 잠정 계획",
-        "focus": "글리칭 적용 및 DOOM 포팅",
-        "sections": [
-          {
-            "id": "overview",
-            "title": "분석 결과를 바탕으로",
-            "paragraphs": [
-              "홈캠 분석 결과를 바탕으로 글리칭과 DOOM 포팅을 다루는 후속 프로젝트를 검토합니다."
-            ]
-          },
-          {
-            "id": "direction",
-            "title": "글리칭과 DOOM 포팅",
-            "paragraphs": [
-              "현재 구상한 방향은 분석 결과에 근거해 글리칭을 적용하고, 이를 바탕으로 DOOM 포팅을 진행하는 것입니다. 구체적인 적용 방법과 구현 범위는 팀원들과 토의 후 결정합니다."
-            ]
-          },
-          {
-            "id": "schedule",
-            "title": "여름방학 진행을 잠정적으로 계획합니다.",
-            "paragraphs": [
-              "진행 시기는 2027년 여름방학으로 생각하고 있습니다. 아직 확정된 일정은 없으며, 정확한 시작일과 종료일은 미정입니다."
-            ]
-          },
-          {
-            "id": "decisions",
-            "title": "아직 정하지 않은 내용",
-            "paragraphs": [
-              "참여 구성원, 실제 글리칭 기법, 실험 방법, 판정 기준, 산출물과 세부 일정은 팀원들과 토의 후 결정합니다. 이 페이지는 현재의 잠정적인 연구 방향을 소개합니다."
-            ]
-          }
-        ],
-        "related": {
-          "project": "secure-boot",
-          "label": "Embediz 2차 연구 주제와 일정"
-        }
-      }
     }
   ],
   "notes": [
